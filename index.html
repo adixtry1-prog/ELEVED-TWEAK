@@ -1,0 +1,2656 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Eleved Tweak</title>
+
+<style>
+:root{
+  --bg: #000000;
+  --panel: #050508;
+  --accent: #5A1A8F;
+  --accent2: #2D0B4E;
+  --text: #E8E8E8;
+  --muted: #8A8A8A;
+  --radius: 14px;
+  --ease: cubic-bezier(.2,.9,.2,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  background:#000;
+  font-family:Inter,system-ui,Roboto;
+  color:var(--text);
+}
+
+/* SCROLLBAR STYLING */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a0033, #5A1A8F);
+  border-radius: 6px;
+  border: 2px solid rgba(90,26,143,0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2d0052, #7B3FA8);
+  box-shadow: 0 0 15px rgba(90,26,143,0.6);
+}
+
+/* ANIMAZIONI */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);box-shadow:0 18px 60px rgba(90,26,143,0.3)}
+  50%{transform:scale(1.05);box-shadow:0 25px 80px rgba(90,26,143,0.5)}
+}
+
+@keyframes slideInUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes glow{
+  0%,100%{filter:drop-shadow(0 0 20px rgba(90,26,143,0.5))}
+  50%{filter:drop-shadow(0 0 40px rgba(90,26,143,0.8))}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  33%{transform:translateY(-15px) rotate(2deg)}
+  66%{transform:translateY(-8px) rotate(-2deg)}
+}
+
+@keyframes slideInLeft{
+  from{opacity:0;transform:translateX(-40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes slideInRight{
+  from{opacity:0;transform:translateX(40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@keyframes rotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@keyframes shimmer{
+  0%{background-position: -1000px 0}
+  100%{background-position: 1000px 0}
+}
+
+/* PAGINE PRINCIPALI */
+.page{
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.page.active{display:block}
+
+/* ========== PAGINA MOBILE ========== */
+#mobilePage{
+  display:none;
+  flex-direction: column;
+  background:#000;
+  z-index:100;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#mobilePage.active{display:flex}
+
+/* Mobile Header Fisso */
+.mobile-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(90,26,143,0.25);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 1000;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.8);
+}
+
+.mobile-logo{
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(90,26,143,0.5);
+  border: 1px solid rgba(90,26,143,0.3);
+  animation: glow 3s ease-in-out infinite;
+}
+
+.mobile-title{
+  font-size: 22px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#7B3FA8,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+/* Contenuto scrollabile */
+.mobile-content{
+  margin-top: 80px;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+.mobile-section{
+  margin-bottom: 40px;
+}
+
+.mobile-section-title{
+  font-size: 32px;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg,#9B5FC7,var(--accent),var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeIn 0.8s var(--ease);
+}
+
+/* Home Mobile - Layout Completamente Nuovo */
+.mobile-hero{
+  text-align: center;
+  margin-bottom: 35px;
+  padding: 50px 25px;
+  background: radial-gradient(circle at top, rgba(90,26,143,0.15), transparent 70%);
+  border-radius: 30px;
+  border: 2px solid rgba(90,26,143,0.3);
+  animation: fadeIn 1s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-hero::after{
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(90,26,143,0.5), transparent);
+}
+
+.mobile-hero-logo{
+  width: 110px;
+  height: 110px;
+  border-radius: 25px;
+  margin: 0 auto 20px;
+  box-shadow: 0 20px 60px rgba(90,26,143,0.6);
+  display: block;
+  animation: pulse 3s ease-in-out infinite;
+  border: 2px solid rgba(90,26,143,0.4);
+}
+
+.mobile-hero-title{
+  font-size: 34px;
+  font-weight: 900;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg,#B88DD6,#9B5FC7,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: slideInUp 0.8s var(--ease);
+  letter-spacing: -0.5px;
+}
+
+.mobile-hero-sub{
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+  animation: slideInUp 1s var(--ease);
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.mobile-features{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.mobile-feature{
+  background: linear-gradient(135deg, rgba(90,26,143,0.1), rgba(45,11,78,0.05));
+  border: 1.5px solid rgba(90,26,143,0.25);
+  border-radius: 20px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: 0.3s var(--ease);
+  animation: fadeIn 1.2s var(--ease) backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-feature::before{
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(90,26,143,0.1), transparent 50%);
+  opacity: 0;
+  transition: 0.3s var(--ease);
+}
+
+.mobile-feature:active::before{
+  opacity: 1;
+}
+
+.mobile-feature:nth-child(1){animation-delay:0.1s}
+.mobile-feature:nth-child(2){animation-delay:0.2s}
+.mobile-feature:nth-child(3){animation-delay:0.3s}
+.mobile-feature:nth-child(4){animation-delay:0.4s}
+
+.mobile-feature:active{
+  transform: scale(0.96);
+  border-color: rgba(90,26,143,0.4);
+}
+
+.mobile-feature-icon{
+  font-size: 42px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 5px 15px rgba(90,26,143,0.4));
+  animation: float 4s ease-in-out infinite;
+}
+
+.mobile-feature h4{
+  font-size: 17px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.mobile-feature p{
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Product Cards Mobile - Nuovo Design Premium */
+.mobile-product-card{
+  background: linear-gradient(135deg, rgba(90,26,143,0.08), rgba(45,11,78,0.03));
+  border: 2px solid rgba(90,26,143,0.25);
+  border-radius: 25px;
+  padding: 0;
+  margin-bottom: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+  animation: fadeIn 0.8s var(--ease);
+  transition: 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-product-card::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.mobile-product-card:active{
+  transform: translateY(-5px) scale(0.98);
+  box-shadow: 0 30px 80px rgba(90,26,143,0.5);
+  border-color: rgba(90,26,143,0.5);
+}
+
+.mobile-product-header{
+  position: relative;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(90,26,143,0.15), rgba(45,11,78,0.08));
+  border-bottom: 1px solid rgba(90,26,143,0.2);
+}
+
+.mobile-product-badge{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(90,26,143,0.5);
+}
+
+.mobile-product-card img{
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin: 0 auto;
+  display: block;
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+  border: 2px solid rgba(90,26,143,0.2);
+  box-shadow: 0 10px 40px rgba(90,26,143,0.3);
+}
+
+.mobile-product-body{
+  padding: 22px;
+}
+
+.mobile-product-info h3{
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 900;
+  background: linear-gradient(135deg,#B88DD6,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mobile-product-tagline{
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.mobile-product-desc{
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 25px;
+  text-align: left;
+  background: rgba(90,26,143,0.03);
+  padding: 18px;
+  border-radius: 15px;
+  border-left: 3px solid var(--accent);
+}
+
+.mobile-product-features{
+  display: none;
+}
+
+.mobile-product-feature-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(90,26,143,0.1);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mobile-product-feature-item:last-child{
+  border-bottom: none;
+}
+
+.mobile-product-feature-icon{
+  font-size: 20px;
+  filter: drop-shadow(0 2px 8px rgba(90,26,143,0.5));
+}
+
+.mobile-product-toggle-btn{
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  transition: 0.3s var(--ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mobile-product-toggle-btn:active{
+  transform: scale(1.1);
+  color: var(--accent);
+}
+
+/* MOBILE MODAL STYLES */
+.mobile-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s var(--ease);
+}
+
+.mobile-modal-overlay.active{
+  display: flex;
+}
+
+.mobile-modal-content{
+  background: linear-gradient(135deg, rgba(90,26,143,0.15), rgba(45,11,78,0.08));
+  border: 2px solid rgba(90,26,143,0.3);
+  border-radius: 30px 30px 0 0;
+  padding: 30px 20px;
+  width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 -10px 40px rgba(90,26,143,0.5);
+  animation: slideInUp 0.4s var(--ease);
+  position: relative;
+}
+
+.mobile-modal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.mobile-modal-content::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.5);
+}
+
+.mobile-modal-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a0033, #5A1A8F);
+  border-radius: 5px;
+  border: 1px solid rgba(90,26,143,0.4);
+}
+
+.mobile-modal-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2d0052, #7B3FA8);
+}
+
+.mobile-modal-close{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.3s var(--ease);
+  padding: 0;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-modal-title{
+  font-size: 28px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#B88DD6,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.mobile-modal-features-list{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-modal-feature-item{
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(90,26,143,0.05);
+  border-radius: 12px;
+  border-left: 3px solid var(--accent);
+}
+
+.mobile-modal-feature-icon{
+  font-size: 20px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(90,26,143,0.5));
+}
+
+.mobile-modal-feature-text{
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mobile-product-footer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(90,26,143,0.15);
+}
+
+.mobile-price-wrapper{
+  flex: 1;
+}
+
+.mobile-price-label{
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.mobile-price{
+  font-size: 36px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#9B5FC7,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.mobile-buy-btn{
+  padding: 16px 32px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  border: 0;
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s var(--ease);
+  font-size: 15px;
+  box-shadow: 0 10px 35px rgba(90,26,143,0.5);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-buy-btn::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.mobile-buy-btn:active::before{
+  left: 100%;
+}
+
+.mobile-buy-btn:active{
+  transform: scale(0.95);
+}
+
+/* About Mobile - Completamente Ridisegnato */
+.mobile-about-card{
+  background: linear-gradient(135deg, rgba(90,26,143,0.08), rgba(45,11,78,0.04));
+  border: 1.5px solid rgba(90,26,143,0.2);
+  border-radius: 22px;
+  padding: 30px;
+  animation: fadeIn 0.8s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-about-card::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.mobile-about-header{
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(90,26,143,0.2);
+}
+
+.mobile-about-title{
+  font-size: 28px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#B88DD6,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.mobile-about-subtitle{
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.mobile-about-card p{
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.mobile-about-card strong{
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.mobile-about-highlight{
+  background: rgba(90,26,143,0.1);
+  border-left: 3px solid var(--accent);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+/* Utility class to remove the left accent line for specific boxes */
+.no-border-left{
+  border-left: none !important;
+  padding-left: 12px;
+}
+
+/* Contact Cards Mobile */
+.mobile-contacts-subtitle{
+  text-align:center;
+  font-size:15px;
+  color:var(--muted);
+  margin-bottom:25px;
+}
+.mobile-person-section{
+  margin-bottom:35px;
+}
+.mobile-person-header{
+  text-align:center;
+  margin-bottom:20px;
+  padding:20px;
+  background:rgba(90,26,143,0.05);
+  border-radius:18px;
+  border:1.5px solid rgba(90,26,143,0.15);
+}
+.mobile-person-name{
+  font-size:24px;
+  font-weight:900;
+  background:linear-gradient(135deg,#9B5FC7,var(--accent));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:5px;
+}
+.mobile-person-role{
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+.mobile-social-card{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(90,26,143,0.06);
+  border: 1.5px solid rgba(90,26,143,0.2);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  text-decoration: none;
+  transition: 0.3s var(--ease);
+  position:relative;
+  overflow:hidden;
+}
+.mobile-social-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(90,26,143,0.15),transparent);
+  opacity:0;
+  transition:0.3s var(--ease);
+}
+.mobile-social-card:active{
+  transform: scale(0.98);
+  border-color: rgba(90,26,143,0.4);
+}
+.mobile-social-card:active::before{
+  opacity:1;
+}
+.mobile-social-icon-wrapper{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+  position:relative;
+  z-index:1;
+}
+.mobile-discord-icon{}
+.mobile-tiktok-icon{}
+.mobile-social-icon-wrapper img{
+  width:43px;
+  height:43px;
+  object-fit:contain;
+  display:block;
+}
+.mobile-social-info{
+  flex:1;
+  position:relative;
+  z-index:1;
+}
+.mobile-social-platform{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:3px;
+}
+.mobile-social-handle{
+  font-size:15px;
+  color:var(--text);
+  font-weight:700;
+}
+.mobile-arrow-icon{
+  font-size:18px;
+  color:var(--accent);
+  position:relative;
+  z-index:1;
+}
+
+/* ========== PAGINA DESKTOP (SITO COMPLETO) ========== */
+#desktopPage{
+  display:none;
+  z-index:90;
+}
+#desktopPage.active{display:block}
+
+/* NAVBAR */
+header{
+  position:fixed;inset:0 0 auto 0;height:68px;z-index:60;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 20px;
+  background:rgba(0,0,0,0.95);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid rgba(90,26,143,0.2);
+}
+.nav-logo{
+  height:48px;width:48px;border-radius:12px;object-fit:cover;
+  box-shadow:0 8px 30px rgba(90,26,143,0.5);
+  border:1px solid rgba(90,26,143,0.3);
+  animation: glow 3s ease-in-out infinite;
+}
+nav{display:flex;gap:12px}
+nav button{
+  background:transparent;border:0;color:var(--muted);
+  padding:8px 14px;border-radius:10px;cursor:pointer;
+  font-size:15px;font-weight:600;transition:0.18s;
+}
+nav button.active{
+  color:var(--text);
+  background:rgba(90,26,143,0.2);
+  border:1px solid rgba(90,26,143,0.3);
+}
+
+/* MAIN */
+.stage{position:relative;height:100vh;width:100%;overflow:hidden}
+.sections{position:absolute;left:0;top:0;width:100%;height:100%;transition:transform 700ms var(--ease)}
+section.screen{width:100vw;height:100vh;padding:100px 28px 40px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+
+/* HOME - Design Completamente Nuovo con Layout Orizzontale */
+.home{
+  background:
+    radial-gradient(600px 600px at 15% 25%,rgba(90,26,143,0.2),transparent),
+    radial-gradient(500px 500px at 85% 75%,rgba(45,11,78,0.15),transparent),
+    #000;
+}
+.home-box{
+  width:100%;max-width:1400px;
+  background:linear-gradient(135deg, rgba(90,26,143,0.08), rgba(45,11,78,0.04));
+  border:2px solid rgba(90,26,143,0.3);
+  border-radius:25px;
+  padding:50px;
+  box-shadow:0 40px 100px rgba(0,0,0,0.9);
+  animation: fadeIn 0.8s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-box::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.home-box::after{
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, rgba(90,26,143,0.1) 0%, transparent 50%);
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+}
+
+.hero-content{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero-left{
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.hero-logo{
+  width:140px;
+  border-radius:20px;
+  box-shadow:0 20px 70px rgba(90,26,143,0.5);
+  animation: pulse 3s ease-in-out infinite;
+  border: 2px solid rgba(90,26,143,0.4);
+}
+
+.hero-title{
+  font-size:58px;
+  font-weight:900;
+  background:linear-gradient(135deg,#B88DD6,#9B5FC7,var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: slideInUp 0.8s var(--ease);
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.hero-sub{
+  font-size:18px;
+  color:var(--muted);
+  animation: slideInUp 1s var(--ease);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.hero-cta{
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.hero-btn{
+  padding: 15px 35px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 16px;
+  text-decoration: none;
+  transition: 0.3s var(--ease);
+  border: 0;
+  cursor: pointer;
+}
+
+.hero-btn-primary{
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  color: #fff;
+  box-shadow: 0 10px 35px rgba(90,26,143,0.5);
+}
+
+.hero-btn-primary:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 15px 45px rgba(90,26,143,0.7);
+}
+
+.hero-btn-secondary{
+  background: rgba(90,26,143,0.15);
+  color: var(--text);
+  border: 1.5px solid rgba(90,26,143,0.3);
+}
+
+.hero-btn-secondary:hover{
+  background: rgba(90,26,143,0.25);
+  border-color: rgba(90,26,143,0.5);
+}
+
+.hero-right{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.features{
+  display: contents;
+}
+
+.feature{
+  background:linear-gradient(135deg, rgba(90,26,143,0.12), rgba(45,11,78,0.06));
+  border-radius:18px;
+  padding:25px;
+  border:1.5px solid rgba(90,26,143,0.25);
+  box-shadow:0 15px 40px rgba(0,0,0,0.7);
+  transition: 0.3s var(--ease);
+  animation: fadeIn 1.2s var(--ease) backwards;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feature::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(90,26,143,0.1), transparent);
+  opacity: 0;
+  transition: 0.3s var(--ease);
+}
+
+.feature:hover::before{
+  opacity: 1;
+}
+
+.feature:nth-child(1){animation-delay:0.1s}
+.feature:nth-child(2){animation-delay:0.2s}
+.feature:nth-child(3){animation-delay:0.3s}
+.feature:nth-child(4){animation-delay:0.4s}
+
+.feature:hover{
+  transform: translateY(-5px);
+  box-shadow:0 25px 60px rgba(90,26,143,0.5);
+  border-color: rgba(90,26,143,0.4);
+}
+
+.feature h4{
+  color:var(--accent);
+  font-size:19px;
+  font-weight:900;
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* SHOP - Nuovo Design Premium */
+.shop{
+  background:#000;
+  width:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-top:20px;
+  padding-bottom:40px;
+}
+.shop-container{
+  width:100%;max-width:1250px;
+  padding:20px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:28px;
+  margin:0 auto;
+}
+.product{
+  background:linear-gradient(135deg, rgba(90,26,143,0.08), rgba(45,11,78,0.03));
+  border-radius:25px;
+  padding:0;
+  border:2px solid rgba(90,26,143,0.25);
+  box-shadow:0 20px 60px rgba(0,0,0,0.9);
+  display:flex;
+  flex-direction: column;
+  transition:0.4s var(--ease);
+  animation: fadeIn 0.8s var(--ease) backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.product::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.product:nth-child(1){animation-delay:0.1s}
+.product:nth-child(2){animation-delay:0.2s}
+.product:nth-child(3){animation-delay:0.3s}
+
+.product:hover{
+  transform:translateY(-10px);
+  box-shadow:0 35px 90px rgba(90,26,143,0.6);
+  border-color: rgba(90,26,143,0.5);
+}
+
+.product-header{
+  position: relative;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(90,26,143,0.15), rgba(45,11,78,0.08));
+  border-bottom: 1px solid rgba(90,26,143,0.2);
+}
+
+.product-badge{
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px rgba(90,26,143,0.5);
+}
+
+.product img{
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  border-radius:16px;
+  background:rgba(0,0,0,0.4);
+  padding:18px;
+  border:2px solid rgba(90,26,143,0.2);
+  margin: 0 auto;
+  display: block;
+  box-shadow: 0 10px 40px rgba(90,26,143,0.3);
+}
+
+.product-body{
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.product h4{
+  margin:0 0 10px 0;
+  font-size:28px;
+  color:var(--text);
+  line-height:1.2;
+  text-align: center;
+  font-weight: 900;
+  background: linear-gradient(135deg,#B88DD6,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.product-tagline{
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.product .desc{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:25px;
+  text-align: left;
+  flex: 1;
+  background: rgba(90,26,143,0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border-left: 3px solid var(--accent);
+}
+
+.product .desc1 {
+    color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:25px;
+  text-align: left;
+  flex: 1;
+  background: rgba(90,26,143,0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border-left: 3px solid var(--accent);
+}
+
+.product .desc2 {
+    color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:25px;
+  text-align: left;
+  flex: 1;
+  background: rgba(90,26,143,0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border-left: 3px solid var(--accent);
+}
+.product-features{
+  display: none;
+}
+
+.product-feature-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(90,26,143,0.1);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.product-feature-item:last-child{
+  border-bottom: none;
+}
+
+.product-feature-icon{
+  font-size: 18px;
+  filter: drop-shadow(0 2px 8px rgba(90,26,143,0.5));
+}
+
+.product-toggle-btn{
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  transition: 0.3s var(--ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.product-toggle-btn:hover{
+  transform: scale(1.2);
+  color: var(--accent);
+}
+
+/* MODAL STYLES */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s var(--ease);
+  transition: background 180ms var(--ease), backdrop-filter 180ms var(--ease);
+}
+
+.modal-overlay.active{
+  display: flex;
+}
+
+.modal-content{
+  background: linear-gradient(135deg, rgba(90,26,143,0.15), rgba(45,11,78,0.08));
+  border: 2px solid rgba(90,26,143,0.3);
+  border-radius: 25px;
+  padding: 40px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(90,26,143,0.6);
+  animation: slideInUp 0.4s var(--ease);
+  position: relative;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a0033, #5A1A8F);
+  border-radius: 5px;
+  border: 1px solid rgba(90,26,143,0.4);
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2d0052, #7B3FA8);
+}
+
+.modal-close{
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 28px;
+  cursor: pointer;
+  transition: 0.3s var(--ease);
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover{
+  transform: rotate(90deg);
+  color: #fff;
+}
+
+.modal-title{
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(135deg,#B88DD6,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.modal-features-list{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-feature-item{
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(90,26,143,0.05);
+  border-radius: 15px;
+  border-left: 3px solid var(--accent);
+}
+
+.modal-feature-icon{
+  font-size: 24px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(90,26,143,0.5));
+}
+
+.modal-feature-text{
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.product-footer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(90,26,143,0.15);
+}
+
+.price-wrapper{
+  flex: 1;
+}
+
+.price-label{
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.product .price{
+  font-size:38px;
+  font-weight:900;
+  background: linear-gradient(135deg,#9B5FC7,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height:1;
+}
+
+.product .buy{
+  padding:15px 32px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:0;
+  color:#fff;
+  font-weight:900;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow: 0 10px 35px rgba(90,26,143,0.5);
+  transition: 0.3s var(--ease);
+  text-decoration: none;
+  display:inline-block;
+  text-align:center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product .buy::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.product .buy:hover::before{
+  left: 100%;
+}
+
+.product .buy:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 15px 45px rgba(90,26,143,0.7);
+}
+
+/* ABOUT - Completamente Ridisegnato */
+.about{
+  background: #000;
+  display:flex;align-items:center;justify-content:center;
+}
+.about-card{
+  width:100%;max-width:1050px;
+  background:linear-gradient(135deg, rgba(90,26,143,0.08), rgba(45,11,78,0.04));
+  border-radius:22px;padding:50px;
+  border:2px solid rgba(90,26,143,0.25);
+  box-shadow:0 35px 100px rgba(0,0,0,0.85);
+  animation: fadeIn 0.8s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.about-header{
+  text-align: center;
+  margin-bottom: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(90,26,143,0.2);
+}
+
+.about-title{
+  font-size:48px;font-weight:900;
+  background:linear-gradient(135deg,#B88DD6,var(--accent),var(--accent2));
+  -webkit-background-clip:text;color:transparent;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.about-subtitle{
+  font-size: 16px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.about-content{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.about-section{
+  background: rgba(90,26,143,0.05);
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid rgba(90,26,143,0.15);
+}
+
+.about-section h3{
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.about-section p{
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-text{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.8;
+  text-align: center;
+}
+
+.about-highlight{
+  background: rgba(90,26,143,0.1);
+  border-left: 4px solid var(--accent);
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.about-highlight strong{
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 18px;
+}
+
+/* CONTATTI */
+.contacts{
+  background:#000;
+}
+.contacts-title{
+  font-size:52px;text-align:center;margin-bottom:15px;font-weight:900;
+  background:linear-gradient(135deg,#B88DD6,#9B5FC7,var(--accent),var(--accent2));
+  -webkit-background-clip:text;color:transparent;
+  animation: fadeIn 0.8s var(--ease);
+  letter-spacing:-1px;
+}
+.contacts-subtitle{
+  text-align:center;
+  font-size:18px;
+  color:var(--muted);
+  margin-bottom:50px;
+  animation: fadeIn 1s var(--ease);
+}
+.contacts-grid{
+  width:100%;max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:30px;
+  margin-bottom:40px;
+}
+.contact-person{
+  background:rgba(90,26,143,0.05);
+  border-radius:24px;
+  padding:30px;
+  border:1.5px solid rgba(90,26,143,0.2);
+  animation: fadeIn 1s var(--ease) backwards;
+}
+.contact-person:nth-child(1){animation-delay:0.1s}
+.contact-person:nth-child(2){animation-delay:0.2s}
+
+.person-header{
+  text-align:center;
+  margin-bottom:25px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(90,26,143,0.25);
+}
+.person-name{
+  font-size:28px;
+  font-weight:900;
+  background:linear-gradient(135deg,#9B5FC7,var(--accent));
+  -webkit-background-clip:text;
+  color:transparent;
+  margin-bottom:5px;
+}
+.person-role{
+  font-size:14px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+.social-links{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.social-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:rgba(90,26,143,0.08);
+  border-radius:16px;
+  padding:18px 20px;
+  border:1.5px solid rgba(90,26,143,0.2);
+  text-decoration:none;
+  transition:0.3s var(--ease);
+  position:relative;
+  overflow:hidden;
+}
+.social-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(90,26,143,0.15),transparent);
+  opacity:0;
+  transition:0.3s var(--ease);
+}
+.social-card:hover{
+  transform:translateX(8px);
+  border-color:rgba(90,26,143,0.4);
+  box-shadow:0 10px 40px rgba(90,26,143,0.4);
+}
+.social-card:hover::before{
+  opacity:1;
+}
+.social-icon-wrapper{
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  flex-shrink:0;
+  position:relative;
+  z-index:1;
+  transition:0.3s var(--ease);
+}
+.social-card:hover .social-icon-wrapper{
+  transform:scale(1.15) rotate(5deg);
+}
+.discord-icon{}
+.tiktok-icon{}
+.social-icon-wrapper img{
+  width:45px;
+  height:45px;
+  object-fit:contain;
+  display:block;
+}
+.social-info{
+  flex:1;
+  position:relative;
+  z-index:1;
+}
+.social-platform{
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+.social-handle{
+  font-size:16px;
+  color:var(--text);
+  font-weight:700;
+}
+.arrow-icon{
+  font-size:20px;
+  color:var(--accent);
+  transition:0.3s var(--ease);
+  position:relative;
+  z-index:1;
+}
+.social-card:hover .arrow-icon{
+  transform:translateX(5px);
+}
+
+/* footer */
+footer{position:fixed;left:15px;bottom:15px;color:var(--muted);font-size:13px;z-index:50}
+
+/* RESPONSIVE */
+@media (max-width:1200px){
+  .shop-container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-content{
+    grid-template-columns: 1fr;
+  }
+  .hero-content{
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-left{
+    text-align: center;
+    align-items: center;
+  }
+  .hero-cta{
+    justify-content: center;
+  }
+}
+
+@media (max-width:768px){
+  .hero-title{font-size:36px}
+  .hero-sub{font-size:16px}
+  .home-box{padding:40px 25px}
+  .about-title{font-size:32px}
+  .contacts-title{font-size:36px}
+  .contacts-subtitle{font-size:15px;margin-bottom:30px}
+  nav{flex-wrap:wrap;gap:8px}
+  nav button{font-size:13px;padding:6px 10px}
+  .shop-container{
+    grid-template-columns: 1fr;
+  }
+  .product img{
+    width: 120px;
+    height: 120px;
+  }
+  .contacts-grid{grid-template-columns:1fr}
+  .hero-right{
+    grid-template-columns: 1fr;
+  }
+  .about-content{
+    grid-template-columns: 1fr;
+  }
+  .hero-cta{
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-btn{
+    width: 100%;
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ========== PAGINA MOBILE ========== -->
+<div id="mobilePage" class="page">
+  <!-- Header Mobile -->
+  <div class="mobile-header">
+    <img src="eleved.png" class="mobile-logo" alt="Eleved Logo">
+    <h1 class="mobile-title">Eleved Tweak</h1>
+  </div>
+
+  <!-- Contenuto scrollabile -->
+  <div class="mobile-content">
+    
+    <!-- Home Section -->
+    <div class="mobile-section mobile-home">
+      <div class="mobile-hero">
+        <img src="eleved.png" alt="Eleved" class="mobile-hero-logo">
+        <h2 class="mobile-hero-title">Prestazioni Supreme.</h2>
+        <p class="mobile-hero-sub">Sblocca il vero potenziale del tuo sistema con ottimizzazioni professionali certificate.</p>
+      </div>
+      
+      <div class="mobile-features">
+        <div class="mobile-feature">
+          <div class="mobile-feature-icon">⚡</div>
+          <h4>Massima Stabilità</h4>
+          <p>FPS elevati e zero stuttering</p>
+        </div>
+        <div class="mobile-feature">
+          <div class="mobile-feature-icon">🎯</div>
+          <h4>Percezione Migliorata</h4>
+          <p>Input lag azzerato e reattività top.</p>
+        </div>
+        <div class="mobile-feature">
+          <div class="mobile-feature-icon">🛡️</div>
+          <h4>Eliminazione Delay</h4>
+          <p>Delay ridotto al minimo possibile</p>
+        </div>
+        <div class="mobile-feature">
+          <div class="mobile-feature-icon">💎</div>
+          <h4>Assistenza Professionale</h4>
+          <p>Supporto dedicato per ogni utente.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Prezzi Section -->
+    <div class="mobile-section mobile-shop">
+      <h2 class="mobile-section-title">Scegli Il Tuo Livello</h2>
+      
+      <!-- PRIMO PRODOTTO - Base -->
+      <div class="mobile-product-card">
+        <div class="mobile-product-header">
+          <span class="mobile-product-badge">Starter</span>
+          <img src="eleved.png" alt="Tweak Base">
+        </div>
+        <div class="mobile-product-body">
+          <div class="mobile-product-info">
+            <h3>Base</h3>
+            <p class="mobile-product-tagline">Per chi inizia l'ottimizzazione</p>
+            <p class="mobile-product-desc">Perfetto per chi cerca un'esperienza bilanciata su Windows, mantenendo il PC in salute. Ideale per gaming casuale e uso professionale quotidiano.</p>
+            <div class="mobile-product-features">
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">✨</span>
+                <span>Ottimizzazione sistema base</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🎮</span>
+                <span>Configurazione gaming essenziale</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">💼</span>
+                <span>Adatto uso aziendale</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">📈</span>
+                <span>+20% prestazioni garantite</span>
+              </div>
+            </div>
+            <div class="mobile-product-footer">
+              <div class="mobile-price-wrapper">
+                <div class="mobile-price-label">A partire da</div>
+                <span class="mobile-price">€20</span>
+              </div>
+              <button class="mobile-product-toggle-btn" onclick="openMobileModal('mobileModalBase')">...</button>
+              <a href="https://www.tiktok.com/@zylontweaks" target="_blank" class="mobile-buy-btn">Acquista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDO PRODOTTO - Ultimate -->
+      <div class="mobile-product-card">
+        <div class="mobile-product-header">
+          <span class="mobile-product-badge">Popolare</span>
+          <img src="eleved.png" alt="Tweak Ultimate">
+        </div>
+        <div class="mobile-product-body">
+          <div class="mobile-product-info">
+            <h3>Ultimate</h3>
+            <p class="mobile-product-tagline">Per chi compete con passione</p>
+            <p class="mobile-product-desc">Esperienza di gioco molto bilanciata per chi compete nei videogiochi. Ottimizzato per prestazioni su lunga durata e longevità del sistema.</p>
+            <div class="mobile-product-features">
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🚀</span>
+                <span>Ottimizzazione avanzata completa</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">⚡</span>
+                <span>Riduzione latenza estrema</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🎯</span>
+                <span>Configurazione competitive gaming</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🔧</span>
+                <span>Tuning CPU/GPU professionale</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">💎</span>
+                <span>Supporto prioritario 30 giorni</span>
+              </div>
+            </div>
+            <div class="mobile-product-footer">
+              <div class="mobile-price-wrapper">
+                <div class="mobile-price-label">A partire da</div>
+                <span class="mobile-price">€30</span>
+              </div>
+              <button class="mobile-product-toggle-btn" onclick="openMobileModal('mobileModalUltimate')">...</button>
+              <a href="https://www.tiktok.com/@zylontweaks" target="_blank" class="mobile-buy-btn">Acquista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TERZO PRODOTTO - Extreme -->
+      <div class="mobile-product-card">
+        <div class="mobile-product-header">
+          <span class="mobile-product-badge" style="background: linear-gradient(135deg, #FFD700, #FFA500);">Elite</span>
+          <img src="eleved.png" alt="Tweak Extreme">
+        </div>
+        <div class="mobile-product-body">
+          <div class="mobile-product-info">
+            <h3>Extreme</h3>
+            <p class="mobile-product-tagline">Il massimo disponibile</p>
+            <p class="mobile-product-desc">Per chi vuole spingere al massimo Windows e il proprio PC. Esperienza di gioco surreale con tempi di risposta istantanei e zero compromessi.</p>
+            <div class="mobile-product-features">
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🏆</span>
+                <span>Tutto dei pacchetti precedenti</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">⚙️</span>
+                <span>Ottimizzazione BIOS/UEFI completa</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🔥</span>
+                <span>Tuning estremo CPU/GPU/RAM</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">🎮</span>
+                <span>Profili personalizzati per ogni gioco</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">📊</span>
+                <span>Analisi latenza avanzata</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">💬</span>
+                <span>Consulenza illimitata lifetime</span>
+              </div>
+              <div class="mobile-product-feature-item">
+                <span class="mobile-product-feature-icon">⚡</span>
+                <span>Supporto prioritario 24/7</span>
+              </div>
+            </div>
+            <div class="mobile-product-footer">
+              <div class="mobile-price-wrapper">
+                <div class="mobile-price-label">A partire da</div>
+                <span class="mobile-price">€45</span>
+              </div>
+              <button class="mobile-product-toggle-btn" onclick="openMobileModal('mobileModalExtreme')">...</button>
+              <a href="https://www.tiktok.com/@zylontweaks" target="_blank" class="mobile-buy-btn">Acquista</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chi Siamo Section -->
+    <div class="mobile-section mobile-about">
+      <h2 class="mobile-section-title">Il Nostro Servizio</h2>
+      <div class="mobile-about-card">
+        <div class="mobile-about-header">
+          <h3 class="mobile-about-title">Eleved Tweak</h3>
+          <p class="mobile-about-subtitle">Performance Engineering</p>
+        </div>
+        
+        <div class="mobile-about-highlight">
+          <p><strong>🎯 La Nostra Missione</strong></p>
+          <p>Assicurare il massimo rendimento possibile con la massima sicurezza, promuovendo prodotti testati completamente su diverse build.</p>
+        </div>
+        
+        <p style="margin-top:20px;"><strong>Come Funziona il Servizio</strong></p>
+        <p>Il servizio Eleved Tweak è il risultato di lunghe esaminazioni e lavoro effettuati su macchine reali e virtuali. Non provocherà rischi ed è sicuramente uno dei servizi più affidabili del mercato.</p>
+        
+        <p style="margin-top:15px;"><strong>Risultati Garantiti:</strong></p>
+        <p>✨ Aumento prestazioni di circa il 20% e oltre<br>
+        📉 Riduzione ping di almeno 5ms<br>
+        ⚡ Latenza e delay completamente eliminati<br>
+        🎮 Esperienza di gioco al picco della fluidità</p>
+        
+        <div class="mobile-about-highlight" style="margin-top:20px;">
+          <p><strong>⚙️ Ottimizzazioni Tecniche</strong></p>
+          <p>Interveniamo a livello firmware ottimizzando i timing delle memorie e i parametri di tensione. Il risultato è una macchina libera da conflitti e micro-scatti, capace di offrire una fluidità e una reattività istantanea.</p>
+        </div>
+        
+        <p style="margin-top:20px;"><strong>Modifiche Opzionali</strong></p>
+        <p>Le modifiche opzionali come il BIOS e il cambio di sistema operativo saranno scelte dal cliente, che verrà informato tramite chiamata di tutto ciò che va fatto.</p>
+        
+        <div class="mobile-about-highlight" style="background: linear-gradient(135deg, rgba(90,26,143,0.15), rgba(45,11,78,0.08)); margin-top:20px;">
+          <p><strong>💎 Sicurezza e Affidabilità</strong></p>
+          <p>A differenza di altri servizi, non toccheremo punti sensibili e pericolosi del computer, ma effettueremo modifiche sicure e funzionali che garantiranno lo stesso rendimento.</p>
+        </div>
+        
+        <div class="mobile-about-highlight no-border-left" style="margin-top:20px;">
+          <p><strong>❓ Perché scegliermi?</strong></p>
+          <p>Dimentica i blocchi e i cali di FPS. Con Eleved Tweak, ogni sessione di gioco sarà un'esperienza immersiva e senza interruzioni.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contatti Section -->
+    <div class="mobile-section mobile-contacts">
+      <h2 class="mobile-section-title">Contattaci</h2>
+      <p class="mobile-contacts-subtitle">Scegli il tuo canale preferito</p>
+      
+      <!-- Eleved Tweak -->
+      <div class="mobile-person-section">
+        <div class="mobile-person-header">
+          <h3 class="mobile-person-name">Eleved Tweak</h3>
+          <p class="mobile-person-role">Performance Engineering</p>
+        </div>
+        
+        <a href="https://discord.gg/zylontweak" target="_blank" class="mobile-social-card">
+          <div class="mobile-social-icon-wrapper mobile-discord-icon">
+            <img src="discord.png" alt="Discord">
+          </div>
+          <div class="mobile-social-info">
+            <div class="mobile-social-platform">Discord</div>
+            <div class="mobile-social-handle">Eleved Tweak Server</div>
+          </div>
+          <div class="mobile-arrow-icon">→</div>
+        </a>
+        
+        <a href="https://www.tiktok.com/@zylontweaks" target="_blank" class="mobile-social-card">
+          <div class="mobile-social-icon-wrapper mobile-tiktok-icon">
+            <img src="tiktok.png" alt="TikTok">
+          </div>
+          <div class="mobile-social-info">
+            <div class="mobile-social-platform">TikTok</div>
+            <div class="mobile-social-handle">@elevedtweaks</div>
+          </div>
+          <div class="mobile-arrow-icon">→</div>
+        </a>
+      </div>
+
+      <!-- Adix -->
+      <div class="mobile-person-section">
+        <div class="mobile-person-header">
+          <h3 class="mobile-person-name">Adix</h3>
+          <p class="mobile-person-role">Website Creator</p>
+        </div>
+        
+        <a href="https://discord.gg/adixfnbr" target="_blank" class="mobile-social-card">
+          <div class="mobile-social-icon-wrapper mobile-discord-icon">
+            <img src="discord.png" alt="Discord">
+          </div>
+          <div class="mobile-social-info">
+            <div class="mobile-social-platform">Discord</div>
+            <div class="mobile-social-handle">Adix Server</div>
+          </div>
+          <div class="mobile-arrow-icon">→</div>
+        </a>
+        
+        <a href="https://www.tiktok.com/@adixfnbr" target="_blank" class="mobile-social-card">
+          <div class="mobile-social-icon-wrapper mobile-tiktok-icon">
+            <img src="tiktok.png" alt="TikTok">
+          </div>
+          <div class="mobile-social-info">
+            <div class="mobile-social-platform">TikTok</div>
+            <div class="mobile-social-handle">@adixfnbr</div>
+          </div>
+          <div class="mobile-arrow-icon">→</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+  
+  <!-- MODALI MOBILE -->
+  <!-- Modal Base Mobile -->
+  <div class="mobile-modal-overlay" id="mobileModalBase">
+    <div class="mobile-modal-content">
+      <button class="mobile-modal-close" onclick="closeMobileModal('mobileModalBase')">✕</button>
+      <h2 class="mobile-modal-title">Base</h2>
+      <div class="mobile-modal-features-list">
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">✨</div>
+          <div class="mobile-modal-feature-text">Ottimizzazione sistema base</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🎮</div>
+          <div class="mobile-modal-feature-text">Configurazione gaming essenziale</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">💼</div>
+          <div class="mobile-modal-feature-text">Adatto uso aziendale</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">📈</div>
+          <div class="mobile-modal-feature-text">+20% prestazioni garantite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Ultimate Mobile -->
+  <div class="mobile-modal-overlay" id="mobileModalUltimate">
+    <div class="mobile-modal-content">
+      <button class="mobile-modal-close" onclick="closeMobileModal('mobileModalUltimate')">✕</button>
+      <h2 class="mobile-modal-title">Ultimate</h2>
+      <div class="mobile-modal-features-list">
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🚀</div>
+          <div class="mobile-modal-feature-text">Ottimizzazione avanzata completa</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">⚡</div>
+          <div class="mobile-modal-feature-text">Riduzione latenza estrema</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🎯</div>
+          <div class="mobile-modal-feature-text">Configurazione competitive gaming</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🔧</div>
+          <div class="mobile-modal-feature-text">Tuning CPU/GPU professionale</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">💎</div>
+          <div class="mobile-modal-feature-text">Supporto prioritario 30 giorni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Extreme Mobile -->
+  <div class="mobile-modal-overlay" id="mobileModalExtreme">
+    <div class="mobile-modal-content">
+      <button class="mobile-modal-close" onclick="closeMobileModal('mobileModalExtreme')">✕</button>
+      <h2 class="mobile-modal-title">Extreme</h2>
+      <div class="mobile-modal-features-list">
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🏆</div>
+          <div class="mobile-modal-feature-text">Tutto dei pacchetti precedenti</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">⚙️</div>
+          <div class="mobile-modal-feature-text">Ottimizzazione BIOS/UEFI completa</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🔥</div>
+          <div class="mobile-modal-feature-text">Tuning estremo CPU/GPU/RAM</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">🎮</div>
+          <div class="mobile-modal-feature-text">Profili personalizzati per ogni gioco</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">📊</div>
+          <div class="mobile-modal-feature-text">Analisi latenza avanzata</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">💬</div>
+          <div class="mobile-modal-feature-text">Consulenza illimitata lifetime</div>
+        </div>
+        <div class="mobile-modal-feature-item">
+          <div class="mobile-modal-feature-icon">⚡</div>
+          <div class="mobile-modal-feature-text">Supporto prioritario 24/7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGINA DESKTOP (SITO COMPLETO) ========== -->
+<div id="desktopPage" class="page">
+  <header>
+    <img src="eleved.png" class="nav-logo" alt="Eleved Logo">
+    <nav>
+      <button class="nav-btn active" data-index="0">Home</button>
+      <button class="nav-btn" data-index="1">Prezzi</button>
+      <button class="nav-btn" data-index="2">Chi siamo</button>
+      <button class="nav-btn" data-index="3">Contatti</button>
+    </nav>
+  </header>
+  <main class="stage">
+    <div class="sections" id="sections">
+      <!-- HOME -->
+      <section class="screen home">
+        <div class="home-box">
+          <div class="hero-content">
+            <div class="hero-left">
+              <img src="eleved.png" alt="Eleved" class="hero-logo">
+              <h1 class="hero-title">Eleved Tweak.</h1>
+              <p class="hero-sub">ᴘᴏʀᴛᴀ ɪʟ ᴛᴜᴏ ᴄᴏᴍᴘᴜᴛᴇʀ ᴀᴅ ᴜɴ ʟɪᴠᴇʟʟᴏ ꜱᴜᴘᴇʀɪᴏʀᴇ ᴇ ᴠɪᴠɪ ᴜɴ'ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ꜱᴜʀʀᴇᴀʟᴇ</p>
+              <div class="hero-cta">
+                <button class="hero-btn hero-btn-primary nav-btn" data-index="1">Scopri i Pacchetti</button>
+                <button class="hero-btn hero-btn-secondary nav-btn" data-index="3">Contattaci</button>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="features">
+                <div class="feature">
+                  <h4>⚡ Massima Stabilità.</h4>
+                  <p>Riduzione estrema di stuttering e cali di prestazioni.</p>
+                </div>
+                <div class="feature">
+                  <h4>🎯 Percezione Migliorata</h4>
+                  <p>Percepisci il gioco a tempi di risposta istantanei e migliora l'hit registration.</p>
+                </div>
+                <div class="feature">
+                  <h4>🛡️ Elimazione Delay</h4>
+                  <p>Una latenza di sistema minima combinata con una velocità di reazione prossima ai limiti del possibile, garantendo prestazioni ottimali.</p>
+                </div>
+                <div class="feature">
+                  <h4>💎 Assistenza Professionale.</h4>
+                  <p>Assistenza professionale e risoluzione di ogni tipo di problema, aggiornamenti costanti sui nostri servizi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP -->
+      <section class="screen shop">
+        <div class="shop-container">
+          <!-- PRIMO PRODOTTO - Base -->
+          <div class="product">
+            <div class="product-header">
+              <span class="product-badge">Starter</span>
+              <img src="eleved.png" alt="Tweak Base">
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h4>Base</h4>
+                <p class="product-tagline">Per chi inizia l'ottimizzazione</p>
+                <p class="desc">ᴀᴅᴀᴛᴛᴏ ᴀ ᴄʜɪ ᴄᴇʀᴄᴀ ᴅɪ ᴏᴛᴛᴇɴᴇʀᴇ ᴜɴ'ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ᴘɪᴀᴄᴇᴠᴏʟᴇ ᴇ ʙɪʟᴀɴᴄɪᴀᴛᴀ ꜱᴜ ᴡɪɴᴅᴏᴡꜱ ᴍᴀɴᴛᴇɴᴇɴᴅᴏ ɪʟ ᴘᴄ ɪɴ ꜱᴀʟᴜᴛᴇ ᴇ ᴏᴛᴛɪᴍɪᴢᴢᴀɴᴅᴏʟᴏ ᴘᴇʀ ᴇᴠɪᴛᴀʀᴇ ꜱᴛʀᴇꜱꜱ ᴇᴄᴄᴇꜱꜱɪᴠᴏ ᴅᴇʟ ꜱɪꜱᴛᴇᴍᴀ. ᴀᴅᴀᴛᴛᴏ ᴀ ᴄʜɪ ɢɪᴏᴄᴀ ᴘᴇʀ ᴅɪᴠᴇʀᴛɪᴍᴇɴᴛᴏ ᴇ ᴄʜᴇ ꜱɪ ᴄᴏɴᴄᴇɴᴛʀᴀ ᴀɴᴄʜᴇ ꜱᴜʟʟ'ᴀᴍʙɪᴛᴏ ᴀᴢɪᴇɴᴅᴀʟᴇ ᴇ ᴘʀᴏꜰᴇꜱꜱɪᴏɴᴀʟᴇ ɴᴇʟʟ'ᴜꜱᴏ ᴅɪ ᴜɴ ᴄᴏᴍᴘᴜᴛᴇʀ.
+</p>
+                <div class="product-features">
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">✨</span>
+                    <span>Ottimizzazione sistema base</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🎮</span>
+                    <span>Configurazione gaming essenziale</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">💼</span>
+                    <span>Adatto uso aziendale</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">📈</span>
+                    <span>+20% prestazioni garantite</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price-wrapper">
+                  <div class="price-label">A partire da</div>
+                  <div class="price">€20</div>
+                </div>
+                <button class="product-toggle-btn" onclick="openModal('modalBase')">...</button>
+                <a href="https://discord.gg/YEzkcsAdpk" target="_blank" class="buy">Acquista Ora</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECONDO PRODOTTO - Ultimate -->
+          <div class="product">
+            <div class="product-header">
+              <span class="product-badge">Ultimate</span>
+              <img src="eleved.png" alt="Tweak Ultimate">
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h4>Ultimate</h4>
+                <p class="product-tagline">Per chi compete con passione</p>
+                <p class="desc1">ᴛᴡᴇᴀᴋ ᴀᴅᴀᴛᴛᴏ ᴀ ᴄʜɪ ᴄᴇʀᴄᴀ ᴜɴᴀ ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ᴅɪ ɢɪᴏᴄᴏ ᴍᴏʟᴛᴏ ʙɪʟᴀɴᴄɪᴀᴛᴀ, ᴀ ᴄʜɪ ᴄᴏᴍᴘᴇᴛᴇ ɴᴇɪ ᴠɪᴅᴇᴏɢɪᴏᴄʜɪ ɴᴏɴ ᴘᴇʀ ʟᴀᴠᴏʀᴏ ᴍᴀ ᴘᴇʀ ᴘᴀꜱꜱɪᴏɴᴇ ᴇ ᴀ ᴄʜɪ È ᴄᴏɴᴄᴇɴᴛʀᴀᴛᴏ ꜱᴏᴘʀᴀᴛᴛᴜᴛᴛᴏ ᴀʟʟ'ᴀᴍʙɪᴛᴏ ᴘʀᴇꜱᴛᴀᴢɪᴏɴᴀʟᴇ ꜱᴜ ʟᴜɴɢᴀ ᴅᴜʀᴀᴛᴀ, Qᴜɪɴᴅɪ ᴄʜɪ ᴄᴇʀᴄᴀ ᴅɪ ᴏᴛᴛᴇɴᴇʀᴇ ʟᴜɴɢʜɪ ᴛᴇᴍᴘɪ ᴅɪ ᴠɪᴛᴀ ᴘᴇʀ ɪʟ ᴘʀᴏᴘʀɪᴏ ᴄᴏᴍᴘᴜᴛᴇʀ ᴏᴛᴛɪᴍɪᴢᴢᴀɴᴅᴏʟᴏ ᴀʟ ᴍᴇɢʟɪᴏ ᴘᴇʀ ʀɪᴅᴜʀʀᴇ ꜱᴛʀᴇꜱꜱ ᴇ ᴄᴀʟɪ ᴅɪ ᴘʀᴇꜱᴛᴀᴢɪᴏɴɪ. ᴘᴇʀꜰᴇᴛᴛᴏ ᴘᴇʀ ᴄʜɪ ᴄᴇʀᴄᴀ ᴜɴ'ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ᴅɪ ɢɪᴏᴄᴏ ꜰʟᴜɪᴅᴀ ᴇ ᴀᴅ ᴀʟᴛᴇ ᴘʀᴇꜱᴛᴀᴢɪᴏɴɪ</p>
+                <div class="product-features">
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🚀</span>
+                    <span>Ottimizzazione avanzata completa</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">⚡</span>
+                    <span>Riduzione latenza estrema</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🎯</span>
+                    <span>Configurazione competitive gaming</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🔧</span>
+                    <span>Tuning CPU/GPU professionale</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">💎</span>
+                    <span>Supporto prioritario 30 giorni</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price-wrapper">
+                  <div class="price-label">A partire da</div>
+                  <div class="price">€30</div>
+                </div>
+                <button class="product-toggle-btn" onclick="openModal('modalUltimate')">...</button>
+                <a href="https://discord.gg/YEzkcsAdpk" target="_blank" class="buy">Acquista Ora</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- TERZO PRODOTTO - Extreme -->
+          <div class="product">
+            <div class="product-header">
+              <span class="product-badge" style="background: linear-gradient(135deg, #FFD700, #FFA500);">Supreme</span>
+              <img src="eleved.png" alt="Tweak Extreme">
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h4>Extreme</h4>
+                <p class="product-tagline">Il massimo disponibile</p>
+                <p class="desc2">ᴛᴡᴇᴀᴋ ᴀᴅᴀᴛᴛᴏ ᴀ ᴄʜɪ ᴠᴜᴏʟᴇ ꜱᴘɪɴɢᴇʀᴇ ᴀʟ ᴍᴀꜱꜱɪᴍᴏ ᴡɪɴᴅᴏᴡꜱ ᴇ ɪʟ ᴘʀᴏᴘʀɪᴏ ᴘᴄ, ᴀ ᴄʜɪ ᴠᴜᴏʟᴇ ᴘʀᴀᴛɪᴄᴀʀᴇ ɪʟ ᴄᴏᴍᴘᴇᴛɪᴛɪᴠᴇ ɢᴀᴍɪɴɢ ᴘᴇʀ ʟᴀᴠᴏʀᴏ ᴇ ɪɴ ᴍᴏᴅᴏ ꜱᴇʀɪᴏ, ᴇ ᴘᴇʀ ᴄʜɪ ᴠᴜᴏʟᴇ ꜱᴘɪɴɢᴇʀᴇ ʟᴀ ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ᴅɪ ɢɪᴏᴄᴏ ᴀʟ ᴠᴇʀᴏ ʟɪᴍɪᴛᴇ ᴏᴛᴛᴇɴɪʙɪʟᴇ. ᴜɴ'ᴇꜱᴘᴇʀɪᴇɴᴢᴀ ᴅɪ ɢɪᴏᴄᴏ ɪᴅᴇᴀʟᴇ È Qᴜᴇʟʟᴀ ᴏꜰꜰᴇʀᴛᴀ ᴅᴀʟ ɴᴏꜱᴛʀᴏ ᴛᴡᴇᴀᴋ, ᴜɴ ꜱɪꜱᴛᴇᴍᴀ ʟᴇɢɢᴇʀɪꜱꜱɪᴍᴏ ᴇ ᴏᴛᴛɪᴍɪᴢᴢᴀᴛᴏ ɪɴ ᴍᴏᴅᴏ ᴅᴀ ᴀᴠᴇʀᴇ ᴛᴇᴍᴘɪ ᴅɪ ʀɪꜱᴘᴏꜱᴛᴀ ɪꜱᴛᴀɴᴛᴀɴᴇɪ, ᴇ ᴜɴ ɢɪᴏᴄᴏ ᴏᴛᴛɪᴍɪᴢᴢᴀᴛᴏ ꜰɪɴᴏ ᴀʟ ᴘᴜɴᴛᴏ ᴅᴀ ꜱᴇᴍʙʀᴀʀᴇ ꜱᴜʀʀᴇᴀʟᴇ, ᴄᴏɴ ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇ ᴀʟʟᴇ ꜱᴛᴇʟʟᴇ ᴇ ᴄᴀʟɪ ᴅɪ ꜰᴘꜱ ᴅɪᴍɪɴᴜɪᴛɪ ᴀʟ ᴍᴀꜱꜱɪᴍᴏ, ᴇ ᴄᴏɴ ᴜɴ ᴛᴇᴍᴘᴏ ᴅɪ ʀᴇᴀᴢɪᴏɴᴇ ɪᴍᴘᴇʀᴄᴇᴛᴛɪʙɪʟᴇ ᴀʟʟ'ᴏᴄᴄʜɪᴏ ᴜᴍᴀɴᴏ, ꜱꜰɪᴏʀᴀɴᴅᴏ ᴜɴ ʀɪᴛᴀʀᴅᴏ ᴅɪ ʀɪꜱᴘᴏꜱᴛᴀ ᴘᴀʀɪ ᴀ 0.00 ᴍꜱ. ᴄᴏɴꜱɪɢʟɪᴀᴛᴏ ᴘᴇʀ ᴄʜɪ ᴠᴜᴏʟᴇ ɪʟ ᴍᴀꜱꜱɪᴍᴏ ᴇ ᴀᴜꜱᴘɪᴄᴀ ᴀ ꜱᴜᴘᴇʀᴀʀᴇ ɪʟ ʟɪᴍɪᴛᴇ.
+</p>
+                <div class="product-features">
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🏆</span>
+                    <span>Tutto dei pacchetti precedenti</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">⚙️</span>
+                    <span>Ottimizzazione BIOS/UEFI completa</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🔥</span>
+                    <span>Tuning estremo CPU/GPU/RAM</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">🎮</span>
+                    <span>Profili personalizzati per ogni gioco</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">📊</span>
+                    <span>Analisi latenza avanzata</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">💬</span>
+                    <span>Consulenza illimitata lifetime</span>
+                  </div>
+                  <div class="product-feature-item">
+                    <span class="product-feature-icon">⚡</span>
+                    <span>Supporto prioritario 24/7</span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-footer">
+                <div class="price-wrapper">
+                  <div class="price-label">A partire da</div>
+                  <div class="price">€45</div>
+                </div>
+                <button class="product-toggle-btn" onclick="openModal('modalExtreme')">...</button>
+                <a href="https://discord.gg/YEzkcsAdpk" target="_blank" class="buy">Acquista Ora</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="screen about">
+        <div class="about-card">
+          <div class="about-header">
+            <h2 class="about-title">Il nostro servizio</h2>
+            <p class="about-subtitle">PORTA IL TUO PC A UN LIVELLO SUPERIORE</p>
+          </div>
+          
+          <div class="about-content">
+            <div class="about-section">
+              <h3>🎯 La Nostra Missione</h3>
+              <p>Assicurare il massimo rendimento possibile con la massima sicurezza, promuovendo prodotti testati completamente su diverse build.</p>
+            </div>
+            
+            <div class="about-section">
+              <h3>✨ Come Funziona</h3>
+              <p>Il servizio Eleved Tweak è il risultato di lunghe esaminazioni e lavoro effettuati su macchine reali e virtuali. Uno dei servizi più affidabili del mercato.</p>
+            </div>
+
+            <div class="about-section">
+              <h3>� Sicurezza e Affidabilità</h3>
+              <p>Non toccheremo punti sensibili del computer, ma effettueremo modifiche sicure e funzionali che garantiranno il massimo rendimento senza compromessi sulla stabilità.</p>
+            </div>
+            
+            <div class="about-section no-border-left" style="background: rgba(90,26,143,0.06); padding:15px; border-radius:8px;">
+              <h3>❓ Perché scegliermi?</h3>
+              <p>Dimentica i blocchi e i cali di FPS. Con Eleved Tweak, ogni sessione di gioco sarà un'esperienza immersiva e senza interruzioni.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATTI -->
+      <section class="screen contacts">
+        <div style="width:100%;max-width:1200px;margin:0 auto">
+          <h1 class="contacts-title">Contattaci</h1>
+          <p class="contacts-subtitle">Scegli il tuo canale preferito per metterti in contatto</p>
+          
+          <div class="contacts-grid">
+            <!-- Eleved Tweak -->
+            <div class="contact-person">
+              <div class="person-header">
+                <h2 class="person-name">Eleved Tweak</h2>
+                <p class="person-role">Performance Engineering</p>
+              </div>
+              <div class="social-links">
+                <a href="https://discord.gg/YEzkcsAdpk" target="_blank" class="social-card">
+                  <div class="social-icon-wrapper discord-icon">
+                    <img src="discord.png" alt="Discord">
+                  </div>
+                  <div class="social-info">
+                    <div class="social-platform">Discord</div>
+                    <div class="social-handle">Eleved Tweak Server</div>
+                  </div>
+                  <div class="arrow-icon">→</div>
+                </a>
+                <a href="https://www.tiktok.com/@davide.eleved?_r=1&_t=ZN-935vMtQ6AMA" target="_blank" class="social-card">
+                  <div class="social-icon-wrapper tiktok-icon">
+                    <img src="tiktok.png" alt="TikTok">
+                  </div>
+                  <div class="social-info">
+                    <div class="social-platform">TikTok</div>
+                    <div class="social-handle">@elevedtweaks</div>
+                  </div>
+                  <div class="arrow-icon">→</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Adix -->
+            <div class="contact-person">
+              <div class="person-header">
+                <h2 class="person-name">Adix</h2>
+                <p class="person-role">Website Creator</p>
+              </div>
+              <div class="social-links">
+                <a href="https://discord.gg/NDGr6P9ZYX" target="_blank" class="social-card">
+                  <div class="social-icon-wrapper discord-icon">
+                    <img src="discord.png" alt="Discord">
+                  </div>
+                  <div class="social-info">
+                    <div class="social-platform">Discord</div>
+                    <div class="social-handle">Adix Server</div>
+                  </div>
+                  <div class="arrow-icon">→</div>
+                </a>
+                <a href="https://www.tiktok.com/@adixfnbr" target="_blank" class="social-card">
+                  <div class="social-icon-wrapper tiktok-icon">
+                    <img src="tiktok.png" alt="TikTok">
+                  </div>
+                  <div class="social-info">
+                    <div class="social-platform">TikTok</div>
+                    <div class="social-handle">@adixfnbr</div>
+                  </div>
+                  <div class="arrow-icon">→</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <footer>© Eleved Tweak</footer>
+</div>
+
+<!-- MODALI DESKTOP -->
+<!-- Modal Base -->
+<div class="modal-overlay" id="modalBase">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modalBase')">✕</button>
+    <h2 class="modal-title">Base</h2>
+    <div class="modal-features-list">
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🧹</div>
+        <div class="modal-feature-text">ᴅᴇᴇᴘ ᴅᴇʙʟᴏᴀᴛ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">✨</div>
+        <div class="modal-feature-text">ꜱʏꜱᴛᴇᴍ ᴄʟᴇᴀɴ ᴜᴘ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🛠️</div>
+        <div class="modal-feature-text">ᴜᴛɪʟɪᴛʏ ᴘᴀʀᴀɢᴏɴ ᴠ4</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🎮</div>
+        <div class="modal-feature-text">ꜰᴘꜱ ɪɴᴄʀᴇᴀꜱᴇ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚙️</div>
+        <div class="modal-feature-text">ʀᴇɢᴇᴅɪᴛ ʙᴀꜱᴇ ᴛᴡᴇᴀᴋꜱ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">💻</div>
+        <div class="modal-feature-text">ᴘᴏᴡᴇʀꜱʜᴇʟʟ ᴀɴᴅ ᴄᴍᴅ ʙᴀꜱᴇ ᴛᴡᴇᴀᴋꜱ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">📡</div>
+        <div class="modal-feature-text">ᴘɪɴɢ ᴀɴᴅ ʟᴀᴛᴇɴᴄʏ ꜱɪɢɴɪꜰɪᴄᴀɴᴛ ʀᴇᴅᴜᴄᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚡</div>
+        <div class="modal-feature-text">ᴅᴇʟᴀʏ ʀᴇᴅᴜᴄᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🎯</div>
+        <div class="modal-feature-text">ʙᴀꜱᴇ ʜɪᴛ ʀᴇɢɪꜱᴛʀᴀᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🔄</div>
+        <div class="modal-feature-text">ᴅʀɪᴠᴇʀ ᴀɴᴅ ꜱʏꜱᴛᴇᴍ ɢᴇɴᴇʀᴀʟ ᴜᴘᴅᴀᴛᴇ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🤝</div>
+        <div class="modal-feature-text">1 ᴡᴇᴇᴋ ᴀꜱꜱɪꜱᴛᴀɴᴄᴇ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ultimate -->
+<div class="modal-overlay" id="modalUltimate">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modalUltimate')">✕</button>
+    <h2 class="modal-title">Ultimate</h2>
+    <div class="modal-features-list">
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🧹</div>
+        <div class="modal-feature-text">ᴅᴇᴇᴘᴇʀ ᴅᴇʙʟᴏᴀᴛ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">✨</div>
+        <div class="modal-feature-text">ᴅᴇᴇᴘᴇʀ ᴄʟᴇᴀɴ-ᴜᴘ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">💻</div>
+        <div class="modal-feature-text">ꜱᴘᴇᴄɪꜰɪᴄ ᴄᴍᴅ, ᴘᴏᴡᴇʀꜱʜᴇʟʟ ᴀɴᴅ ʀᴇɢᴇᴅɪᴛ ᴛᴡᴇᴀᴋꜱ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚙️</div>
+        <div class="modal-feature-text">ʙᴀꜱᴇ ʙɪᴏꜱ ᴛᴡᴇᴀᴋ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🤝</div>
+        <div class="modal-feature-text">1 ᴍᴏɴᴛʜ ᴀꜱꜱɪꜱᴛᴀɴᴄᴇ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Extreme -->
+<div class="modal-overlay" id="modalExtreme">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('modalExtreme')">✕</button>
+    <h2 class="modal-title">Extreme</h2>
+    <div class="modal-features-list">
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🧹</div>
+        <div class="modal-feature-text">ᴅᴇᴇᴘᴇꜱᴛ ᴅᴇʙʟᴏᴀᴛ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">✨</div>
+        <div class="modal-feature-text">ᴅᴇᴇᴘᴇꜱᴛ ꜱʏꜱᴛᴇᴍ ᴄʟᴇᴀɴ-ᴜᴘ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚙️</div>
+        <div class="modal-feature-text">ᴇxᴛʀᴇᴍᴇ ꜱʏꜱᴛᴇᴍ ᴏᴘᴛɪᴍɪᴢᴀᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">💻</div>
+        <div class="modal-feature-text">ᴇxᴛʀᴇᴍᴇ ᴄᴍᴅ, ᴘᴏᴡᴇʀꜱʜᴇʟʟ ᴀɴᴅ ʀᴇɢᴇᴅɪᴛ ᴛᴡᴇᴀᴋꜱ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚡</div>
+        <div class="modal-feature-text">ᴅᴇʟᴀʏ ᴇʟɪᴍɪɴᴀᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">💤</div>
+        <div class="modal-feature-text">ꜱʟᴇᴇᴘ ᴛɪᴍᴇ ᴄᴀɴᴄᴇʟʟᴀᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🔋</div>
+        <div class="modal-feature-text">ᴘᴏᴡᴇʀꜱᴀᴠɪɴɢ ᴅᴇʟᴇᴛɪɴɢ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🌐</div>
+        <div class="modal-feature-text">ᴇxᴛʀᴇᴍᴇ ɴᴇᴛᴡᴏʀᴋ ᴏᴘᴛɪᴍɪᴢᴀᴛɪᴏɴ ꜰᴏʀ ʟᴏᴡᴇꜱᴛ ᴘɪɴɢ ᴀɴᴅ ʙᴇꜱᴛ ʙᴜꜰꜰᴇʀʙʟᴏᴀᴛ ᴘᴏꜱꜱɪʙʟᴇ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🚀</div>
+        <div class="modal-feature-text">ᴇxᴛʀᴇᴍᴇ ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇ ʙᴏᴏꜱᴛ ᴀɴᴅ 1% ʟᴏᴡ ʜɪɢʜᴇꜱᴛ ɪᴍᴘʀᴏᴠᴇ ᴘᴏꜱꜱɪʙʟᴇ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🖥️</div>
+        <div class="modal-feature-text">ᴅᴇᴠɪᴄᴇ ᴀɴᴅ ᴜꜱʙ ᴏᴠᴇʀᴄʟᴏᴄᴋ ᴀɴᴅ ᴛᴡᴇᴀᴋ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">⚡</div>
+        <div class="modal-feature-text">ᴀʟʟ ᴄᴏᴍᴘᴏɴᴇɴᴛꜱ ᴇxᴛʀᴇᴍᴇ ᴏᴘᴛɪᴍɪᴢᴀᴛɪᴏɴ</div>
+      </div>
+      <div class="modal-feature-item">
+        <div class="modal-feature-icon">🤝</div>
+        <div class="modal-feature-text">3 ᴍᴏɴᴛʜꜱ ᴀꜱꜱɪꜱᴛᴀɴᴄᴇ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- Purchase Modal -->
+      <div id="purchaseModal" class="modal-overlay">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+          <h3 id="purchaseTitle">Scegli il metodo di pagamento</h3>
+          <p style="color:var(--muted);margin-top:8px;">Seleziona PayPal o Discord per procedere con l'acquisto.</p>
+          <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+            <button class="hero-btn" style="background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;font-weight:800;padding:12px 18px;border-radius:12px;border:none;" onclick="purchase('paypal')">PayPal</button>
+            <button class="hero-btn" style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;border:none;" onclick="purchase('discord')">Discord</button>
+            <button class="hero-btn" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted);padding:10px 14px;border-radius:12px;" onclick="document.getElementById('purchaseModal').classList.remove('active')">Annulla</button>
+          </div>
+        </div>
+      </div>
+
+      <script>
+// Rilevamento automatico dispositivo
+function isMobileDevice() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) 
+         || window.innerWidth <= 768;
+}
+
+// Inizializzazione automatica
+window.addEventListener('DOMContentLoaded', function() {
+  if (isMobileDevice()) {
+    document.getElementById('mobilePage').classList.add('active');
+  } else {
+    document.getElementById('desktopPage').classList.add('active');
+  }
+});
+
+// Navigazione sito desktop
+const sections = document.getElementById("sections");
+const navBtns = document.querySelectorAll(".nav-btn");
+let current = 0;
+
+function goTo(index) {
+  current = index;
+  sections.style.transform = `translateY(-${index*100}vh)`;
+  navBtns.forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(`.nav-btn[data-index="${index}"]`).forEach(btn => {
+    btn.classList.add("active");
+  });
+}
+
+navBtns.forEach(btn => {
+  btn.onclick = () => goTo(parseInt(btn.dataset.index));
+});
+
+// Blocco scroll solo nella pagina desktop, ma NON nella sezione shop
+window.addEventListener("wheel", e => {
+  if(document.getElementById('desktopPage').classList.contains('active')) {
+    // Permetti scroll se siamo nella sezione shop
+    const shopSection = document.querySelector('.shop');
+    if (shopSection && e.target.closest('.shop')) {
+      return; // Permetti lo scroll naturale
+    }
+    e.preventDefault();
+  }
+}, {passive: false});
+
+window.addEventListener("touchmove", e => {
+  if(document.getElementById('desktopPage').classList.contains('active')) {
+    // Permetti scroll se siamo nella sezione shop
+    const shopSection = document.querySelector('.shop');
+    if (shopSection && e.target.closest('.shop')) {
+      return; // Permetti lo scroll naturale
+    }
+    e.preventDefault();
+  }
+}, {passive: false});
+
+// Modal functions for desktop
+function openModal(modalId) {
+  document.getElementById(modalId).classList.add('active');
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('active');
+}
+
+// Close modal when clicking on overlay
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('active');
+  }
+});
+
+// Modal functions for mobile
+function openMobileModal(modalId) {
+  document.getElementById(modalId).classList.add('active');
+}
+
+function closeMobileModal(modalId) {
+  document.getElementById(modalId).classList.remove('active');
+}
+
+// Close mobile modal when clicking on overlay
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('mobile-modal-overlay')) {
+    e.target.classList.remove('active');
+  }
+});
+
+// Purchase modal handlers
+function showPurchaseOptions(e){
+  if(e && e.preventDefault) e.preventDefault();
+  var modal = document.getElementById('purchaseModal');
+  if(modal) modal.classList.add('active');
+}
+
+function purchase(method){
+  if(method === 'paypal'){
+    window.location.href = 'https://www.paypal.me/Eleved';
+  } else if(method === 'discord'){
+    window.location.href = 'https://discord.gg/QaxJSqQhUD';
+  }
+}
+
+// Attach click handlers to buy buttons (desktop and mobile)
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.buy, .mobile-buy-btn').forEach(function(el){
+    el.addEventListener('click', showPurchaseOptions);
+  });
+});
+</script>
+</body>
+</html>
